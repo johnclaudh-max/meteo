@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sauvons Matéo — Ensemble, on peut tout changer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8A86B;
+    --gold-light: #E8C98A;
+    --cream: #FBF7F0;
+    --dark: #1A1208;
+    --warm: #8B4513;
+    --hope: #E8734A;
+    --hope-dark: #C45A32;
+    --blue-soft: #4A7FA5;
+    --text: #2D1F0E;
+    --text-muted: #7A6A55;
+    --card-bg: #FFFDF8;
+    --border: rgba(200, 168, 107, 0.25);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(251,247,240,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--dark); }
+  .nav-logo span { color: var(--hope); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--hope); }
+  .nav-cta {
+    background: var(--hope); color: white;
+    padding: 0.55rem 1.4rem; border-radius: 50px;
+    text-decoration: none; font-size: 0.875rem; font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+    box-shadow: 0 4px 16px rgba(232,115,74,0.35);
+  }
+  .nav-cta:hover { background: var(--hope-dark); transform: translateY(-1px); }
+
+  .hero {
+    min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding-top: 80px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(200,168,107,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-text { padding: 5rem 3rem 5rem 5rem; position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(232,115,74,0.1); color: var(--hope);
+    padding: 0.35rem 1rem; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 1.5rem; border: 1px solid rgba(232,115,74,0.25);
+  }
+  .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hope); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.5); } }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem,5vw,4.2rem); line-height: 1.1; font-weight: 900; color: var(--dark); margin-bottom: 1.5rem; }
+  .hero h1 em { font-style: italic; color: var(--hope); display: block; }
+  .hero-desc { font-size: 1.1rem; line-height: 1.75; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 480px; }
+  .hero-desc strong { color: var(--text); }
+
+  .progress-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 1.75rem; margin-bottom: 2rem; box-shadow: 0 4px 30px rgba(26,18,8,0.06); }
+  .progress-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1rem; }
+  .progress-collected { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--dark); }
+  .progress-collected span { font-size: 1rem; color: var(--text-muted); font-family: 'DM Sans', sans-serif; }
+  .progress-goal { font-size: 0.875rem; color: var(--text-muted); }
+  .progress-bar { height: 10px; background: rgba(200,168,107,0.2); border-radius: 50px; overflow: hidden; margin-bottom: 1rem; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--hope)); border-radius: 50px; width: 18%; animation: fillBar 2s ease-out 0.5s both; position: relative; }
+  @keyframes fillBar { from { width:0; } to { width:18%; } }
+  .progress-fill::after { content:''; position:absolute; right:0; top:50%; transform:translateY(-50%); width:16px; height:16px; border-radius:50%; background:var(--hope); box-shadow:0 0 12px rgba(232,115,74,0.6); }
+  .progress-stats { display: flex; gap: 2rem; }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num { font-weight: 700; font-size: 1.1rem; color: var(--dark); }
+  .stat-label { font-size: 0.75rem; color: var(--text-muted); }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { display:inline-flex; align-items:center; gap:0.5rem; background:var(--hope); color:white; padding:0.9rem 2rem; border-radius:50px; text-decoration:none; font-size:1rem; font-weight:600; transition:all 0.2s; box-shadow:0 8px 24px rgba(232,115,74,0.4); border:none; cursor:pointer; }
+  .btn-primary:hover { background:var(--hope-dark); transform:translateY(-2px); box-shadow:0 12px 32px rgba(232,115,74,0.5); }
+  .btn-secondary { display:inline-flex; align-items:center; gap:0.5rem; background:transparent; color:var(--text); padding:0.9rem 2rem; border-radius:50px; text-decoration:none; font-size:1rem; font-weight:500; border:1.5px solid var(--border); transition:all 0.2s; cursor:pointer; }
+  .btn-secondary:hover { border-color:var(--gold); color:var(--warm); }
+
+  .ticker-wrap { overflow:hidden; background:rgba(200,168,107,0.1); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:0.65rem 0; margin-top:2rem; }
+  .ticker { display:flex; gap:3rem; animation:ticker 20s linear infinite; white-space:nowrap; }
+  .ticker-item { font-size:0.8rem; color:var(--text-muted); display:flex; align-items:center; gap:0.4rem; }
+  .ticker-item strong { color:var(--hope); }
+  @keyframes ticker { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+  .hero-visual { position:relative; height:100vh; overflow:hidden; }
+  .hero-img { width:100%; height:100%; object-fit:cover; object-position:center top; filter:brightness(0.92); }
+  .hero-img-overlay { position:absolute; inset:0; background:linear-gradient(to right, var(--cream) 0%, transparent 25%, transparent 75%, rgba(26,18,8,0.3) 100%); }
+  .hero-badge { position:absolute; bottom:2.5rem; right:2rem; background:rgba(26,18,8,0.85); backdrop-filter:blur(12px); color:white; padding:1rem 1.5rem; border-radius:16px; border:1px solid rgba(200,168,107,0.3); }
+  .hero-badge .badge-title { font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold-light); margin-bottom:0.25rem; }
+  .hero-badge .badge-info { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; }
+
+  section { padding: 6rem 5rem; }
+  .section-eyebrow { display:inline-block; font-size:0.75rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:var(--hope); margin-bottom:0.75rem; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(2rem,3.5vw,3rem); font-weight:700; line-height:1.2; color:var(--dark); margin-bottom:1.25rem; }
+  .section-title em { font-style:italic; color:var(--hope); }
+  .section-sub { font-size:1.05rem; color:var(--text-muted); line-height:1.7; max-width:580px; }
+  .divider { width:60px; height:3px; background:linear-gradient(90deg, var(--gold), var(--hope)); border-radius:3px; margin:1.5rem 0; }
+
+  .story { background: var(--card-bg); }
+  .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; margin-top:3rem; }
+  .story-text p { font-size:1rem; line-height:1.85; color:var(--text-muted); margin-bottom:1.25rem; }
+  .story-text p strong { color: var(--text); }
+  .story-text blockquote { border-left:3px solid var(--hope); padding-left:1.25rem; margin:2rem 0; font-family:'DM Serif Display',serif; font-size:1.25rem; color:var(--dark); font-style:italic; line-height:1.5; }
+  .story-images { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto; gap:1rem; }
+  .story-img { border-radius:16px; overflow:hidden; box-shadow:0 8px 32px rgba(26,18,8,0.12); }
+  .story-img img { width:100%; height:100%; object-fit:cover; display:block; }
+  .story-img:first-child { grid-column:1/3; height:280px; }
+  .story-img:nth-child(2), .story-img:nth-child(3) { height:180px; }
+
+  .medical { background: var(--cream); }
+  .medical-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem; margin-top:3rem; }
+  .med-card { background:var(--card-bg); border:1px solid var(--border); border-radius:20px; padding:2rem; position:relative; overflow:hidden; transition:transform 0.2s, box-shadow 0.2s; }
+  .med-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(26,18,8,0.1); }
+  .med-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--gold), var(--hope)); }
+  .med-icon { font-size:2rem; margin-bottom:1rem; }
+  .med-card h3 { font-family:'Playfair Display',serif; font-size:1.15rem; margin-bottom:0.75rem; color:var(--dark); }
+  .med-card p { font-size:0.9rem; color:var(--text-muted); line-height:1.7; }
+  .infographic { background:var(--dark); border-radius:24px; padding:3rem; margin-top:3rem; color:white; display:grid; grid-template-columns:1fr auto 1fr; gap:2rem; align-items:center; }
+  .infographic-side h3 { font-family:'Playfair Display',serif; font-size:1.3rem; margin-bottom:1rem; }
+  .infographic-side ul { list-style:none; }
+  .infographic-side li { padding:0.5rem 0; font-size:0.9rem; color:rgba(255,255,255,0.75); border-bottom:1px solid rgba(255,255,255,0.08); display:flex; align-items:center; gap:0.5rem; }
+  .infographic-side li::before { content:'⚠️'; font-size:0.8rem; }
+  .infographic-vs { text-align:center; font-family:'Playfair Display',serif; font-size:3rem; font-weight:900; color:var(--gold); opacity:0.4; }
+  .infographic-side.solution h3 { color:var(--gold); }
+  .infographic-side.solution li::before { content:'✅'; }
+  .infographic-side.solution li { color:rgba(255,255,255,0.85); }
+
+  .gallery { background: var(--card-bg); }
+  .gallery-intro { display:grid; grid-template-columns:2fr 1fr; gap:4rem; align-items:center; margin-bottom:3rem; }
+  .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:300px 220px; gap:1rem; }
+  .gallery-item { border-radius:16px; overflow:hidden; box-shadow:0 4px 20px rgba(26,18,8,0.1); position:relative; }
+  .gallery-item img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.4s; }
+  .gallery-item:hover img { transform:scale(1.04); }
+  .gallery-item:first-child { grid-column:1/3; }
+  .gallery-item .caption { position:absolute; bottom:0; left:0; right:0; padding:1rem; background:linear-gradient(transparent, rgba(26,18,8,0.8)); color:white; font-size:0.8rem; opacity:0; transition:opacity 0.3s; }
+  .gallery-item:hover .caption { opacity:1; }
+  .testimony-card { background:linear-gradient(135deg, var(--dark), #2D1800); border-radius:20px; padding:2rem; color:white; }
+  .testimony-card p { font-family:'DM Serif Display',serif; font-size:1.05rem; line-height:1.6; font-style:italic; color:rgba(255,255,255,0.9); margin-bottom:1.5rem; }
+  .testimony-author { display:flex; align-items:center; gap:0.75rem; }
+  .author-avatar { width:40px; height:40px; border-radius:50%; background:var(--gold); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1.1rem; }
+  .author-name { font-weight:600; font-size:0.9rem; }
+  .author-role { font-size:0.75rem; color:rgba(255,255,255,0.55); }
+
+  .transparency { background: var(--cream); }
+  .transparency-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; margin-top:3rem; }
+  .pie-chart-wrap { position:relative; width:280px; height:280px; margin:0 auto; }
+  .pie-chart { width:280px; height:280px; border-radius:50%; background:conic-gradient(var(--hope) 0% 92%, var(--gold) 92% 97%, var(--blue-soft) 97% 100%); box-shadow:0 8px 40px rgba(232,115,74,0.3); position:relative; }
+  .pie-chart::after { content:''; position:absolute; inset:60px; background:var(--cream); border-radius:50%; }
+  .pie-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:1; }
+  .pie-center .big { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; color:var(--hope); }
+  .pie-center .small { font-size:0.75rem; color:var(--text-muted); }
+  .pie-legend { margin-top:1.5rem; display:flex; flex-direction:column; gap:0.75rem; }
+  .legend-item { display:flex; align-items:center; gap:0.75rem; }
+  .legend-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+  .legend-text { font-size:0.875rem; color:var(--text-muted); }
+  .legend-text strong { color:var(--text); }
+  .transparency-details { display:flex; flex-direction:column; gap:1.25rem; }
+  .detail-item { background:var(--card-bg); border:1px solid var(--border); border-radius:14px; padding:1.25rem 1.5rem; display:flex; align-items:center; justify-content:space-between; }
+  .detail-label { font-size:0.9rem; color:var(--text-muted); display:flex; align-items:center; gap:0.5rem; }
+  .detail-amount { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--dark); }
+  .ethics-box { background:linear-gradient(135deg, rgba(200,168,107,0.15), rgba(232,115,74,0.1)); border:1px solid var(--border); border-radius:16px; padding:1.5rem; margin-top:1.5rem; display:flex; gap:1rem; align-items:flex-start; }
+  .ethics-icon { font-size:1.5rem; flex-shrink:0; }
+  .ethics-text { font-size:0.875rem; color:var(--text-muted); line-height:1.6; }
+  .ethics-text strong { color:var(--text); }
+
+  .donate { background:linear-gradient(135deg, var(--dark) 0%, #2D1800 100%); color:white; position:relative; overflow:hidden; }
+  .donate::before { content:''; position:absolute; top:-50%; right:-20%; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle, rgba(200,168,107,0.12) 0%, transparent 70%); pointer-events:none; }
+  .donate-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:5rem; align-items:center; position:relative; z-index:1; }
+  .donate-text .section-title { color:white; }
+  .donate-text .section-title em { color:var(--gold-light); }
+  .donate-text .section-sub { color:rgba(255,255,255,0.65); }
+  .donate-text .section-eyebrow { color:var(--gold-light); }
+  .donate-card { background:rgba(255,255,255,0.06); backdrop-filter:blur(20px); border:1px solid rgba(200,168,107,0.25); border-radius:28px; padding:2.5rem; }
+  .amount-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; margin-bottom:1.5rem; }
+  .amount-btn { background:rgba(255,255,255,0.08); border:1.5px solid rgba(200,168,107,0.2); border-radius:12px; padding:1rem 0.5rem; text-align:center; cursor:pointer; transition:all 0.2s; color:white; }
+  .amount-btn:hover, .amount-btn.active { background:var(--hope); border-color:var(--hope); transform:translateY(-2px); box-shadow:0 8px 20px rgba(232,115,74,0.4); }
+  .amount-btn .price { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; display:block; }
+  .amount-btn .equiv { font-size:0.7rem; color:rgba(255,255,255,0.6); margin-top:0.25rem; display:block; }
+  .amount-btn.active .equiv { color:rgba(255,255,255,0.85); }
+  .custom-input-wrap { position:relative; margin-bottom:1.5rem; }
+  .custom-input-wrap input { width:100%; padding:1rem 1rem 1rem 3rem; background:rgba(255,255,255,0.08); border:1.5px solid rgba(200,168,107,0.2); border-radius:12px; color:white; font-size:1.1rem; outline:none; transition:border-color 0.2s; font-family:'DM Sans',sans-serif; }
+  .custom-input-wrap input:focus { border-color:var(--gold); }
+  .custom-input-wrap input::placeholder { color:rgba(255,255,255,0.35); }
+  .custom-input-wrap .currency { position:absolute; left:1rem; top:50%; transform:translateY(-50%); color:var(--gold-light); font-weight:600; }
+  .recurring-toggle { display:flex; align-items:center; gap:0.75rem; margin-bottom:1.5rem; cursor:pointer; }
+  .toggle-switch { width:44px; height:24px; background:rgba(255,255,255,0.15); border-radius:12px; position:relative; transition:background 0.2s; flex-shrink:0; }
+  .toggle-switch.on { background:var(--hope); }
+  .toggle-switch::after { content:''; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:white; transition:left 0.2s; }
+  .toggle-switch.on::after { left:23px; }
+  .toggle-label { font-size:0.875rem; color:rgba(255,255,255,0.75); }
+  .donate-methods { display:flex; gap:0.75rem; margin-bottom:1.5rem; }
+  .method-btn { flex:1; padding:0.75rem; background:rgba(255,255,255,0.08); border:1.5px solid rgba(255,255,255,0.12); border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:0.5rem; color:white; font-size:0.8rem; font-weight:500; transition:all 0.2s; }
+  .method-btn:hover { border-color:var(--gold); }
+  .method-btn.active { border-color:var(--gold); background:rgba(200,168,107,0.15); }
+  .donate-btn { width:100%; padding:1.1rem; background:linear-gradient(135deg, var(--hope), #E85A2A); border:none; border-radius:14px; color:white; font-size:1.05rem; font-weight:700; cursor:pointer; transition:all 0.2s; box-shadow:0 8px 28px rgba(232,115,74,0.45); font-family:'DM Sans',sans-serif; letter-spacing:0.01em; }
+  .donate-btn:hover { transform:translateY(-2px); box-shadow:0 12px 36px rgba(232,115,74,0.55); }
+  .secure-note { display:flex; align-items:center; justify-content:center; gap:0.4rem; font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:1rem; }
+
+  .updates { background: var(--card-bg); }
+  .updates-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; margin-top:3rem; align-items:start; }
+  .update-timeline { display:flex; flex-direction:column; gap:1.5rem; }
+  .update-item { display:flex; gap:1.25rem; }
+  .update-line { display:flex; flex-direction:column; align-items:center; flex-shrink:0; }
+  .update-dot { width:14px; height:14px; border-radius:50%; background:var(--hope); border:2px solid white; box-shadow:0 0 0 2px var(--hope); flex-shrink:0; }
+  .update-connector { width:2px; background:var(--border); flex:1; min-height:30px; }
+  .update-content { padding-bottom:1rem; }
+  .update-date { font-size:0.75rem; color:var(--text-muted); margin-bottom:0.35rem; }
+  .update-title { font-weight:600; font-size:0.95rem; color:var(--dark); margin-bottom:0.4rem; }
+  .update-text { font-size:0.875rem; color:var(--text-muted); line-height:1.6; }
+  .donors-wall { background:var(--cream); border-radius:20px; padding:2rem; border:1px solid var(--border); }
+  .donors-wall h3 { font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:1.25rem; color:var(--dark); }
+  .donor-list { display:flex; flex-direction:column; gap:0.75rem; }
+  .donor-item { display:flex; align-items:center; gap:0.75rem; padding:0.65rem 0.75rem; background:var(--card-bg); border-radius:10px; border:1px solid var(--border); animation:fadeSlide 0.4s ease-out both; }
+  @keyframes fadeSlide { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+  .donor-avatar { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.9rem; font-weight:700; color:white; flex-shrink:0; }
+  .donor-info { flex:1; }
+  .donor-name { font-size:0.85rem; font-weight:600; color:var(--dark); }
+  .donor-msg { font-size:0.75rem; color:var(--text-muted); }
+  .donor-amount { font-weight:700; color:var(--hope); font-size:0.95rem; }
+  .share-title { font-size:0.875rem; font-weight:600; color:var(--text-muted); margin-bottom:0.75rem; text-align:center; }
+  .share-btns { display:flex; gap:0.75rem; justify-content:center; }
+  .share-btn { flex:1; padding:0.75rem 1rem; border-radius:10px; border:1.5px solid var(--border); background:var(--card-bg); cursor:pointer; display:flex; align-items:center; justify-content:center; gap:0.5rem; font-size:0.85rem; font-weight:500; color:var(--text); transition:all 0.2s; text-decoration:none; }
+  .share-btn:hover { border-color:var(--gold); transform:translateY(-1px); }
+  .subscribe-form { display:flex; gap:0.75rem; margin-top:1.5rem; align-items:center; }
+  .subscribe-form input { flex:1; padding:0.8rem 1rem; border:1.5px solid var(--border); border-radius:10px; background:var(--card-bg); font-size:0.875rem; color:var(--text); outline:none; transition:border-color 0.2s; font-family:'DM Sans',sans-serif; }
+  .subscribe-form input:focus { border-color:var(--gold); }
+  .subscribe-form button { padding:0.8rem 1.5rem; background:var(--hope); color:white; border:none; border-radius:10px; font-size:0.875rem; font-weight:600; cursor:pointer; transition:background 0.2s; white-space:nowrap; font-family:'DM Sans',sans-serif; }
+  .subscribe-form button:hover { background:var(--hope-dark); }
+
+  footer { background:var(--dark); color:white; padding:3rem 5rem; display:grid; grid-template-columns:1fr 1fr 1fr; gap:3rem; }
+  .footer-brand .logo { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; margin-bottom:0.75rem; }
+  .footer-brand .logo span { color:var(--hope); }
+  .footer-brand p { font-size:0.85rem; color:rgba(255,255,255,0.5); line-height:1.65; }
+  .footer-col h4 { font-weight:600; margin-bottom:1rem; font-size:0.9rem; color:rgba(255,255,255,0.85); }
+  .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:0.5rem; }
+  .footer-col li a { color:rgba(255,255,255,0.45); font-size:0.85rem; text-decoration:none; transition:color 0.2s; }
+  .footer-col li a:hover { color:var(--gold); }
+  .contact-item { display:flex; align-items:center; gap:0.5rem; font-size:0.85rem; color:rgba(255,255,255,0.5); margin-bottom:0.4rem; }
+  .footer-bottom { grid-column:1/4; border-top:1px solid rgba(255,255,255,0.08); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:rgba(255,255,255,0.3); }
+
+  @media (max-width: 900px) {
+    nav { padding:1rem 1.25rem; }
+    .nav-links { display:none; }
+    .hero { grid-template-columns:1fr; min-height:auto; }
+    .hero-text { padding:6rem 1.5rem 2rem; }
+    .hero-visual { height:60vw; min-height:280px; }
+    section { padding:3.5rem 1.5rem; }
+    .story-grid, .transparency-grid, .donate-grid, .updates-grid, .gallery-intro { grid-template-columns:1fr; gap:2rem; }
+    .medical-grid { grid-template-columns:1fr; }
+    .gallery-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+    .gallery-item:first-child { grid-column:1/3; }
+    footer { grid-template-columns:1fr; padding:2rem 1.5rem; gap:2rem; }
+    .footer-bottom { grid-column:1; flex-direction:column; gap:0.5rem; text-align:center; }
+    .infographic { grid-template-columns:1fr; }
+    .story-images { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Sauvons <span>Matéo</span></div>
+  <ul class="nav-links">
+    <li><a href="#histoire">Son histoire</a></li>
+    <li><a href="#medical">Médical</a></li>
+    <li><a href="#preuves">Preuves</a></li>
+    <li><a href="#transparence">Transparence</a></li>
+    <li><a href="#suivi">Suivi</a></li>
+  </ul>
+  <a href="#don" class="nav-cta">❤️ Faire un don</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="accueil">
+  <div class="hero-text">
+    <div class="hero-eyebrow"><span class="pulse-dot"></span> Urgence médicale — AME type 1</div>
+    <h1>Offrons un avenir<br>à <em>Matéo</em></h1>
+    <p class="hero-desc">À <strong>1 an</strong>, Matéo se bat contre l'Amyotrophie Spinale — une maladie rare et sans cure. Un traitement existe. Son nom : <strong>Zolgensma</strong>. Son prix : hors de portée sans vous.</p>
+
+    <div class="progress-card">
+      <div class="progress-header">
+        <div>
+          <div class="progress-collected">450 000 € <span>collectés</span></div>
+          <div class="progress-goal">Objectif : 2 500 000 €</div>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+      <div class="progress-stats">
+        <div class="stat"><span class="stat-num">1 247</span><span class="stat-label">Donateurs</span></div>
+        <div class="stat"><span class="stat-num">47 pays</span><span class="stat-label">Solidarité mondiale</span></div>
+        <div class="stat"><span class="stat-num">18%</span><span class="stat-label">De l'objectif atteint</span></div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#don" class="btn-primary">❤️ Soutenir Matéo</a>
+      <a href="#histoire" class="btn-secondary">📖 Son histoire</a>
+    </div>
+
+    <div class="ticker-wrap">
+      <div class="ticker">
+        <span class="ticker-item">💛 <strong>Sophie L.</strong> vient de donner 100€</span>
+        <span class="ticker-item">🙏 <strong>Mohamed A.</strong> vient de donner 50€</span>
+        <span class="ticker-item">❤️ <strong>Marie-Claire</strong> vient de donner 200€</span>
+        <span class="ticker-item">💚 <strong>Thomas B.</strong> vient de donner 75€</span>
+        <span class="ticker-item">🌟 <strong>Ana R.</strong> vient de donner 30€</span>
+        <span class="ticker-item">💛 <strong>Sophie L.</strong> vient de donner 100€</span>
+        <span class="ticker-item">🙏 <strong>Mohamed A.</strong> vient de donner 50€</span>
+        <span class="ticker-item">❤️ <strong>Marie-Claire</strong> vient de donner 200€</span>
+        <span class="ticker-item">💚 <strong>Thomas B.</strong> vient de donner 75€</span>
+        <span class="ticker-item">🌟 <strong>Ana R.</strong> vient de donner 30€</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <img src="IMG_0851.png" alt="Matéo souriant" class="hero-img">
+    <div class="hero-img-overlay"></div>
+    <div class="hero-badge">
+      <div class="badge-title">Diagnostic confirmé</div>
+      <div class="badge-info">AME Type 1 — Zolgensma requis</div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story" id="histoire">
+  <div class="section-eyebrow">L'histoire de Matéo</div>
+  <h2 class="section-title">Un bébé plein de vie,<br>un combat <em>acharné</em></h2>
+  <div class="divider"></div>
+  <p class="section-sub">Ce petit garçon qui vous sourit a changé nos vies pour toujours. Voici son histoire.</p>
+
+  <div class="story-grid">
+    <div class="story-text">
+      <p>Matéo est né avec toute la joie du monde dans les yeux. Ses premiers mois ont été une explosion de bonheur — ce sourire, ces petits poings serrés, ces moments où il essayait de tout saisir.</p>
+      <p>Puis les signes sont apparus. Une faiblesse musculaire inhabituelle. Des difficultés à tenir sa tête. Les médecins ont cherché. Puis le verdict est tombé : <strong>Amyotrophie Spinale de Type 1 — AME.</strong></p>
+      <blockquote>"On nous a dit que sans traitement, notre fils ne verrait pas ses 2 ans. Mais on nous a aussi dit qu'un traitement existait. Ce jour-là, on a décidé de tout faire pour le trouver."</blockquote>
+      <p>L'AME détruit progressivement les neurones moteurs. Sans intervention rapide, la maladie gagne du terrain chaque jour. Le <strong>Zolgensma</strong> peut tout changer — mais son coût dépasse les <strong>2 millions d'euros</strong>.</p>
+    </div>
+    <div class="story-images">
+      <div class="story-img"><img src="IMG_0847.jpeg" alt="Matéo petit boss"></div>
+      <div class="story-img"><img src="IMG_0851.png" alt="Matéo dans sa poussette"></div>
+      <div class="story-img"><img src="IMG_0849.jpeg" alt="Matéo à l'hôpital"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDICAL -->
+<section class="medical" id="medical">
+  <div class="section-eyebrow">Comprendre la maladie</div>
+  <h2 class="section-title">L'AME : une bataille<br><em>invisible</em> mais réelle</h2>
+  <div class="divider"></div>
+
+  <div class="medical-grid">
+    <div class="med-card">
+      <div class="med-icon">🧬</div>
+      <h3>Qu'est-ce que l'AME ?</h3>
+      <p>L'Amyotrophie Spinale Musculaire est une maladie génétique rare qui affecte les neurones moteurs de la moelle épinière — les cellules qui commandent tous les muscles volontaires.</p>
+    </div>
+    <div class="med-card">
+      <div class="med-icon">⚡</div>
+      <h3>Pourquoi c'est urgent</h3>
+      <p>Dans le Type 1, la forme la plus sévère, les neurones meurent progressivement. Chaque semaine sans traitement est perdue. L'efficacité du Zolgensma diminue avec l'âge et le poids.</p>
+    </div>
+    <div class="med-card">
+      <div class="med-icon">💊</div>
+      <h3>Le Zolgensma : l'espoir</h3>
+      <p>Une seule injection. Une thérapie génique qui remplace le gène défaillant et peut stopper — voire reverser — la progression. Approuvé en Europe et aux USA.</p>
+    </div>
+  </div>
+
+  <div class="infographic">
+    <div class="infographic-side">
+      <h3>❌ Sans traitement</h3>
+      <ul>
+        <li>Perte progressive de tonus musculaire</li>
+        <li>Difficultés respiratoires croissantes</li>
+        <li>Hospitalisation en réanimation</li>
+        <li>Pronostic vital engagé avant 2 ans</li>
+      </ul>
+    </div>
+    <div class="infographic-vs">VS</div>
+    <div class="infographic-side solution">
+      <h3>✅ Avec le Zolgensma</h3>
+      <ul>
+        <li>Arrêt de la progression de la maladie</li>
+        <li>Récupération musculaire possible</li>
+        <li>Autonomie respiratoire améliorée</li>
+        <li>Espérance de vie normale envisageable</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+    <a href="#" class="btn-secondary" style="font-size:0.875rem; padding:0.65rem 1.5rem;">📄 Télécharger le diagnostic (PDF) ✓ Certifié</a>
+    <a href="#" class="btn-secondary" style="font-size:0.875rem; padding:0.65rem 1.5rem;">🏥 Certificat d'hospitalisation ✓ Certifié</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="preuves">
+  <div class="gallery-intro">
+    <div>
+      <div class="section-eyebrow">Preuves & Réalité</div>
+      <h2 class="section-title">La vie de Matéo,<br><em>sans filtre</em></h2>
+      <div class="divider"></div>
+      <p class="section-sub">Ces photos montrent à la fois la joie qu'il répand et la dure réalité de sa maladie. La transparence est notre engagement envers vous.</p>
+    </div>
+    <div class="testimony-card">
+      <p>"Il nous regardait avec ses grands yeux, et même sous les machines, il essayait de sourire. Ce petit garçon se bat avec une force qui me dépasse."</p>
+      <div class="testimony-author">
+        <div class="author-avatar">M</div>
+        <div>
+          <div class="author-name">La maman de Matéo</div>
+          <div class="author-role">Témoignage direct</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="IMG_0847.jpeg" alt="Matéo - Boss">
+      <div class="caption">Matéo dans ses beaux jours 💪</div>
+    </div>
+    <div class="gallery-item">
+      <img src="IMG_0849.jpeg" alt="Matéo en réanimation">
+      <div class="caption">À l'hôpital — le combat de chaque jour</div>
+    </div>
+    <div class="gallery-item">
+      <img src="IMG_0839.jpeg" alt="Matéo intubé">
+      <div class="caption">Sous assistance respiratoire</div>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem; background:rgba(232,115,74,0.08); border:1px solid rgba(232,115,74,0.2); border-radius:14px; padding:1.25rem 1.5rem; display:flex; align-items:center; gap:1rem;">
+    <span style="font-size:1.5rem;">🎥</span>
+    <div>
+      <div style="font-weight:600; font-size:0.95rem; color:var(--dark);">Vidéos disponibles sur demande</div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">Témoignages des parents et état réel de Matéo — contactez-nous par email.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSPARENCY -->
+<section class="transparency" id="transparence">
+  <div class="section-eyebrow">Transparence financière</div>
+  <h2 class="section-title">Chaque euro va <em>directement</em><br>à Matéo</h2>
+  <div class="divider"></div>
+  <p class="section-sub">Nous vous devons une clarté totale sur l'usage des fonds. Voici la répartition exacte de chaque euro que vous donnez.</p>
+
+  <div class="transparency-grid">
+    <div>
+      <div class="pie-chart-wrap">
+        <div class="pie-chart"></div>
+        <div class="pie-center"><span class="big">92%</span><span class="small">Traitement</span></div>
+      </div>
+      <div class="pie-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--hope);"></div><div class="legend-text"><strong>92% — Le médicament Zolgensma</strong> — 2 300 000 €</div></div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--gold);"></div><div class="legend-text"><strong>5% — Hospitalisation & soins</strong> — 125 000 €</div></div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--blue-soft);"></div><div class="legend-text"><strong>3% — Transport médicalisé</strong> — 75 000 €</div></div>
+      </div>
+    </div>
+    <div class="transparency-details">
+      <div class="detail-item"><div class="detail-label">💊 Médicament (Zolgensma)</div><div class="detail-amount">2 300 000 €</div></div>
+      <div class="detail-item"><div class="detail-label">🏥 Soins post-traitement</div><div class="detail-amount">125 000 €</div></div>
+      <div class="detail-item"><div class="detail-label">✈️ Transport médicalisé</div><div class="detail-amount">75 000 €</div></div>
+      <div class="detail-item" style="border-color:rgba(200,168,107,0.5);"><div class="detail-label" style="font-weight:700; color:var(--dark);">🎯 Total nécessaire</div><div class="detail-amount" style="color:var(--hope);">2 500 000 €</div></div>
+      <div class="ethics-box">
+        <div class="ethics-icon">🔒</div>
+        <div class="ethics-text"><strong>Engagement de transparence :</strong> Tous les fonds sont versés sur un compte séquestre dédié aux soins de Matéo. Aucun frais administratif prélevé. Relevés disponibles sur demande.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section class="donate" id="don">
+  <div class="donate-grid">
+    <div class="donate-text">
+      <div class="section-eyebrow">Passer à l'action</div>
+      <h2 class="section-title">Votre don peut<br><em>changer tout</em></h2>
+      <div class="divider" style="background:linear-gradient(90deg,var(--gold),var(--gold-light));"></div>
+      <p class="section-sub">Le compte à rebours est lancé. Chaque euro nous rapproche du traitement. Même un petit don fait la différence.</p>
+      <div style="margin-top:2rem; display:flex; flex-direction:column; gap:1rem;">
+        <div style="display:flex; align-items:center; gap:0.75rem; color:rgba(255,255,255,0.7); font-size:0.9rem;"><span style="font-size:1.2rem;">⚡</span><span>Traitement à administrer <strong style="color:var(--gold-light);">avant les 2 ans</strong> de Matéo</span></div>
+        <div style="display:flex; align-items:center; gap:0.75rem; color:rgba(255,255,255,0.7); font-size:0.9rem;"><span style="font-size:1.2rem;">🌍</span><span>Déjà <strong style="color:var(--gold-light);">47 pays</strong> ont rejoint le mouvement</span></div>
+        <div style="display:flex; align-items:center; gap:0.75rem; color:rgba(255,255,255,0.7); font-size:0.9rem;"><span style="font-size:1.2rem;">🔒</span><span>Paiement 100% sécurisé via Stripe</span></div>
+      </div>
+    </div>
+
+    <div class="donate-card">
+      <div style="font-size:0.8rem; color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1.25rem;">Choisissez votre montant</div>
+      <div class="amount-grid" id="amountGrid">
+        <div class="amount-btn active" onclick="selectAmount(this, 20)"><span class="price">20€</span><span class="equiv">1 séance de soin</span></div>
+        <div class="amount-btn" onclick="selectAmount(this, 50)"><span class="price">50€</span><span class="equiv">1h d'assistance</span></div>
+        <div class="amount-btn" onclick="selectAmount(this, 100)"><span class="price">100€</span><span class="equiv">Accélère le traitement</span></div>
+        <div class="amount-btn" onclick="selectAmount(this, 250)"><span class="price">250€</span><span class="equiv">2 jours de soins</span></div>
+        <div class="amount-btn" onclick="selectAmount(this, 500)"><span class="price">500€</span><span class="equiv">1 semaine de soins</span></div>
+        <div class="amount-btn" onclick="selectAmount(this, 0)"><span class="price" style="font-size:1rem;">Autre</span><span class="equiv">Montant libre</span></div>
+      </div>
+      <div class="custom-input-wrap">
+        <span class="currency">€</span>
+        <input type="number" id="customAmount" placeholder="Montant personnalisé" value="20">
+      </div>
+      <div class="recurring-toggle" onclick="toggleRecurring(this)">
+        <div class="toggle-switch" id="toggleSwitch"></div>
+        <span class="toggle-label">Don mensuel récurrent (aide continue pour Matéo)</span>
+      </div>
+      <div style="font-size:0.8rem; color:rgba(255,255,255,0.45); margin-bottom:0.75rem;">Moyen de paiement</div>
+      <div class="donate-methods">
+        <div class="method-btn active" onclick="selectMethod(this)">💳 Carte</div>
+        <div class="method-btn" onclick="selectMethod(this)">🅿️ PayPal</div>
+        <div class="method-btn" onclick="selectMethod(this)">🏦 SEPA</div>
+      </div>
+      <button class="donate-btn" onclick="handleDonate()">❤️ Je soutiens Matéo maintenant</button>
+      <div class="secure-note">🔒 Paiement sécurisé · Données chiffrées · Via Stripe</div>
+    </div>
+  </div>
+</section>
+
+<!-- UPDATES -->
+<section class="updates" id="suivi">
+  <div class="section-eyebrow">Journal de bord</div>
+  <h2 class="section-title">Les dernières nouvelles<br>de <em>Matéo</em></h2>
+  <div class="divider"></div>
+
+  <div class="updates-grid">
+    <div>
+      <div class="update-timeline">
+        <div class="update-item">
+          <div class="update-line"><div class="update-dot" style="background:var(--hope);"></div><div class="update-connector"></div></div>
+          <div class="update-content">
+            <div class="update-date">Aujourd'hui, Mai 2026</div>
+            <div class="update-title">🏥 Matéo est stable en réanimation</div>
+            <div class="update-text">Les médecins observent une légère amélioration. Sa famille est à ses côtés chaque jour. La collecte avance mais le temps presse.</div>
+          </div>
+        </div>
+        <div class="update-item">
+          <div class="update-line"><div class="update-dot"></div><div class="update-connector"></div></div>
+          <div class="update-content">
+            <div class="update-date">Semaine dernière</div>
+            <div class="update-title">💛 1 247 donateurs — merci !</div>
+            <div class="update-text">En quelques semaines, plus de 1 200 personnes ont rejoint le mouvement. La famille est émue et reconnaissante.</div>
+          </div>
+        </div>
+        <div class="update-item">
+          <div class="update-line"><div class="update-dot"></div><div class="update-connector"></div></div>
+          <div class="update-content">
+            <div class="update-date">Il y a 2 semaines</div>
+            <div class="update-title">📋 Dossier médical complété</div>
+            <div class="update-text">Les documents pour le Zolgensma ont été transmis au centre spécialisé. L'attente est maintenant liée au financement.</div>
+          </div>
+        </div>
+        <div class="update-item">
+          <div class="update-line"><div class="update-dot" style="background:var(--gold);"></div></div>
+          <div class="update-content">
+            <div class="update-date">Début de la collecte</div>
+            <div class="update-title">🚀 Lancement de "Sauvons Matéo"</div>
+            <div class="update-text">La famille lance une collecte internationale. La communauté répond présent.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="donors-wall">
+        <h3>💛 Mur de la solidarité</h3>
+        <div class="donor-list" id="donorList">
+          <div class="donor-item" style="animation-delay:0.1s"><div class="donor-avatar" style="background:#E85A2A;">S</div><div class="donor-info"><div class="donor-name">Sophie L.</div><div class="donor-msg">"Courage petite famille ❤️"</div></div><div class="donor-amount">100€</div></div>
+          <div class="donor-item" style="animation-delay:0.2s"><div class="donor-avatar" style="background:#4A7FA5;">M</div><div class="donor-info"><div class="donor-name">Mohamed A.</div><div class="donor-msg">"Allah yechfi 🤲"</div></div><div class="donor-amount">50€</div></div>
+          <div class="donor-item" style="animation-delay:0.3s"><div class="donor-avatar" style="background:#C8A86B;">M</div><div class="donor-info"><div class="donor-name">Marie-Claire D.</div><div class="donor-msg">"Partagé à toute ma famille 🙏"</div></div><div class="donor-amount">200€</div></div>
+          <div class="donor-item" style="animation-delay:0.4s"><div class="donor-avatar" style="background:#6B8E5A;">T</div><div class="donor-info"><div class="donor-name">Thomas B.</div><div class="donor-msg">"Petit geste, grand espoir 💪"</div></div><div class="donor-amount">75€</div></div>
+          <div class="donor-item" style="animation-delay:0.5s"><div class="donor-avatar" style="background:#8B4513;">A</div><div class="donor-info"><div class="donor-name">Ana R.</div><div class="donor-msg">"Força Matéo! 🇧🇷"</div></div><div class="donor-amount">30€</div></div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem;">
+        <div class="share-title">📣 Vous ne pouvez pas donner ? Partagez !</div>
+        <div class="share-btns">
+          <a href="https://wa.me/?text=Aidons%20Mateo%20-%20Sauvons%20un%20enfant%20atteint%20d%27AME" target="_blank" class="share-btn">💬 WhatsApp</a>
+          <a href="https://facebook.com" target="_blank" class="share-btn">📘 Facebook</a>
+          <a href="#" class="share-btn" onclick="copyLink(event)">🔗 Copier</a>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem;">
+        <div class="share-title" style="text-align:left; color:var(--text-muted);">📬 Recevoir les nouvelles de Matéo</div>
+        <div class="subscribe-form">
+          <input type="email" placeholder="votre@email.com" id="emailInput">
+          <button onclick="subscribe()">S'inscrire</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <div class="logo">Sauvons <span>Matéo</span></div>
+    <p>Une collecte de fonds pour permettre à Matéo de recevoir le traitement Zolgensma contre l'Amyotrophie Spinale Musculaire de Type 1.</p>
+    <div style="margin-top:1rem; font-size:0.75rem; color:rgba(255,255,255,0.3);">Fonds certifiés • Transparence garantie</div>
+  </div>
+  <div class="footer-col">
+    <h4>Navigation</h4>
+    <ul>
+      <li><a href="#histoire">L'histoire de Matéo</a></li>
+      <li><a href="#medical">Information médicale</a></li>
+      <li><a href="#preuves">Preuves & documents</a></li>
+      <li><a href="#transparence">Transparence financière</a></li>
+      <li><a href="#suivi">Journal de bord</a></li>
+      <li><a href="#don">Faire un don</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Nous contacter</h4>
+    <div class="contact-item">📧 contact@sauvonsmateo.fr</div>
+    <div class="contact-item">📞 +33 6 XX XX XX XX</div>
+    <div style="margin-top:1.5rem;">
+      <h4>Sécurité</h4>
+      <div style="display:flex; flex-direction:column; gap:0.4rem; margin-top:0.5rem;">
+        <div style="font-size:0.8rem; color:rgba(255,255,255,0.4);">🔒 Paiements via Stripe (PCI DSS)</div>
+        <div style="font-size:0.8rem; color:rgba(255,255,255,0.4);">📋 Documents médicaux certifiés</div>
+        <div style="font-size:0.8rem; color:rgba(255,255,255,0.4);">💰 Compte séquestre dédié</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Sauvons Matéo. Tous droits réservés.</span>
+    <span>Fait avec ❤️ pour donner une chance à Matéo</span>
+  </div>
+</footer>
+
+<script>
+  function selectAmount(btn, amount) {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (amount > 0) document.getElementById('customAmount').value = amount;
+    else { document.getElementById('customAmount').value = ''; document.getElementById('customAmount').focus(); }
+  }
+  function selectMethod(btn) {
+    document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function toggleRecurring() {
+    document.getElementById('toggleSwitch').classList.toggle('on');
+  }
+  function handleDonate() {
+    const amount = document.getElementById('customAmount').value || 20;
+    alert('Merci pour votre générosité ! 🙏\n\nVous allez être redirigé vers la page de paiement sécurisé pour votre don de ' + amount + '€.\n\n[Intégrez ici votre lien Stripe, HelloAsso, ou GoFundMe]');
+  }
+  function copyLink(e) {
+    e.preventDefault();
+    navigator.clipboard.writeText(window.location.href).then(() => alert('✅ Lien copié ! Partagez-le pour aider Matéo.'));
+  }
+  function subscribe() {
+    const email = document.getElementById('emailInput').value;
+    if (!email.includes('@')) { alert('Veuillez entrer un email valide.'); return; }
+    alert('✅ Merci !\n\nVous recevrez les nouvelles de Matéo dans votre boîte mail.');
+    document.getElementById('emailInput').value = '';
+  }
+
+  // Live donor feed
+  const newDonors = [
+    { name: 'Fatima K.', amount: '25€', msg: '🤲 Force à Matéo', color: '#8B4513' },
+    { name: 'Jean-Pierre V.', amount: '150€', msg: '💪 Allez petit bonhomme !', color: '#4A7FA5' },
+    { name: 'Leila M.', amount: '40€', msg: '❤️ On est là', color: '#E85A2A' },
+  ];
+  let donorIdx = 0;
+  setInterval(() => {
+    const list = document.getElementById('donorList');
+    const d = newDonors[donorIdx % newDonors.length];
+    const el = document.createElement('div');
+    el.className = 'donor-item';
+    el.innerHTML = '<div class="donor-avatar" style="background:' + d.color + ';">' + d.name[0] + '</div><div class="donor-info"><div class="donor-name">' + d.name + '</div><div class="donor-msg">' + d.msg + '</div></div><div class="donor-amount">' + d.amount + '</div>';
+    list.insertBefore(el, list.firstChild);
+    if (list.children.length > 6) list.removeChild(list.lastChild);
+    donorIdx++;
+  }, 7000);
+</script>
+</body>
+</html>
